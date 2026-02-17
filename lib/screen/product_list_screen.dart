@@ -167,15 +167,18 @@ class _ProductListScreenState extends State<ProductListScreen> {
                                         size: 20,
                                       ),
                                       onPressed: () {
-                                        cart.add(p.id);
-                                        ScaffoldMessenger.of(
-                                          context,
-                                        ).showSnackBar(
-                                          const SnackBar(
-                                            content: Text("Added to cart"),
-                                          ),
-                                        );
+                                        if (cart.cart.containsKey(p.id)) {
+                                          ScaffoldMessenger.of(context).showSnackBar(
+                                            const SnackBar(
+                                              content: Text("Product already in cart"),
+                                              duration: Duration(seconds: 2),
+                                            ),
+                                          );
+                                        } else {
+                                          cart.add(p.id, context);
+                                        }
                                       },
+
                                     ),
                                   ],
                                 ),

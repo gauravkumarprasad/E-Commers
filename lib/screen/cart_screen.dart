@@ -197,7 +197,10 @@ class CartScreen extends StatelessWidget {
                                 ),
                                 IconButton(
                                   icon: const Icon(Icons.add),
-                                  onPressed: () => cart.add(product.id),
+                                  onPressed: () {
+                                    context.read<CartProvider>().add(product.id, context);
+                                  }
+                                  ,
                                 ),
                               ],
                             ),

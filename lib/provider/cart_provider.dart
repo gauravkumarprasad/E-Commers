@@ -11,9 +11,27 @@ class CartProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  void add(int id) {
-    cart[id] = (cart[id] ?? 0) + 1;
+  void add(int id, BuildContext context) {
+    if (cart.containsKey(id)) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text("Product already in cart"),
+          duration: Duration(seconds: 2),
+        ),
+      );
+      return;
+    }
+
+    cart[id] = 1;
     storage.saveCart(cart);
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text("Added to cart"),
+        duration: Duration(seconds: 2),
+      ),
+    );
+
     notifyListeners();
   }
 
@@ -30,8 +48,7 @@ class CartProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  int get totalItems =>
-      cart.values.fold(0, (a, b) => a + b);
+  int get totalItems => cart.values.fold(0, (a, b) => a + b);
 
   int get uniqueItems => cart.length;
 }
